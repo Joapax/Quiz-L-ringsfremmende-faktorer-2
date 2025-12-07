@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz – Faktorer som påvirker elevenes læring</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+      line-height: 1.5;
+      background: #f5f5f5;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .quiz-container {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .question {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .question:last-of-type {
+      border-bottom: none;
+    }
+
+    .question-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .question-hint {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.4rem;
+    }
+
+    .options label {
+      display: block;
+      margin: 0.2rem 0;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.4rem;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .options input[type="radio"] {
+      margin-right: 0.4rem;
+    }
+
+    .correct {
+      background: rgba(46, 204, 113, 0.18);
+      box-shadow: 0 0 0 1px rgba(46, 204, 113, 0.6);
+    }
+
+    .incorrect {
+      background: rgba(231, 76, 60, 0.14);
+      box-shadow: 0 0 0 1px rgba(231, 76, 60, 0.6);
+    }
+
+    .feedback {
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+      font-style: italic;
+    }
+
+    #result {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    #details {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
+
+    button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1.5rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #1976d2;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    }
+
+    button:hover {
+      background: #1565c0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+    }
+
+    #reset-btn {
+      background: #757575;
+      margin-left: 0.8rem;
+    }
+
+    #reset-btn:hover {
+      background: #616161;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Quiz: Hva er viktigst for elevenes læring i ungdomsskolen?</h1>
+    <h2>10 nøkkelfaktorer fra forskningen</h2>
+    <p>
+      Velg <strong>ett</strong> riktig alternativ per spørsmål og trykk
+      <strong>«Rett quiz»</strong> for å se fasit, poengsum og hvilke spørsmål som er feil.
+    </p>
+
+    <form id="quiz-form">
+      <!-- 1. Skolekultur / kollektiv lærer-efficacy -->
+      <div class="question" data-question="q1">
+        <div class="question-title">1. Skolekultur og kollektiv lærer-efficacy</div>
+        <div class="question-hint">Hva kjennetegner en skolekultur som har sterk effekt på elevenes læring?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q1" value="a" />
+            A) At hver lærer jobber mest mulig alene og styrer alt selv uten innblanding.
+          </label>
+          <label>
+            <input type="radio" name="q1" value="b" />
+            B) At lærerne har felles mål, tror de kan påvirke elevenes læring og samarbeider systematisk om undervisningen.
+          </label>
+          <label>
+            <input type="radio" name="q1" value="c" />
+            C) At ledelsen lager mange dokumenter om kvalitet, men lar det være opp til hver lærer om de brukes.
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- 2. Relasjon lærer–elev -->
+      <div class="question" data-question="q2">
+        <div class="question-title">2. Relasjon lærer–elev</div>
+        <div class="question-hint">Hvilket utsagn beskriver best en læringsfremmende relasjon?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q2" value="a" />
+            A) Læreren er «kompis» og stiller ingen faglige krav, så elevene trives.
+          </label>
+          <label>
+            <input type="radio" name="q2" value="b" />
+            B) Læreren er streng og distansert, men veldig god faglig, så relasjon spiller liten rolle.
+          </label>
+          <label>
+            <input type="radio" name="q2" value="c" />
+            C) Læreren viser interesse og respekt, bygger trygghet og kombinerer dette med tydelige faglige forventninger.
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- 3. Vurdering og tilbakemeldinger -->
+      <div class="question" data-question="q3">
+        <div class="question-title">3. Vurdering for læring og tilbakemeldinger</div>
+        <div class="question-hint">Hva kjennetegner tilbakemeldinger som virkelig støtter læring?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q3" value="a" />
+            A) Hyppige karakterer, slik at elevene hele tiden vet hvilken karakter de ligger på.
+          </label>
+          <label>
+            <input type="radio" name="q3" value="b" />
+            B) Konkrete framovermeldinger som viser neste steg, koblet til tydelige mål og kriterier.
+          </label>
+          <label>
+            <input type="radio" name="q3" value="c" />
+            C) Generelle kommentarer som «bra jobbet» eller «må skjerpe deg».
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- 4. Klasseledelse -->
+      <div class="question" data-question="q4">
+        <div class="question-title">4. Klasseledelse og læringsmiljø</div>
+        <div class="question-hint">Hva er mest i tråd med forskningen om god klasseledelse?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q4" value="a" />
+            A) Læreren lar elevene styre det meste selv, for å fremme frihet og kreativitet.
+          </label>
+          <label>
+            <input type="radio" name="q4" value="b" />
+            B) Læreren har klare rutiner, tydelige regler og følger opp uro raskt, samtidig som elevene opplever respekt og støtte.
+          </label>
+          <label>
+            <input type="radio" name="q4" value="c" />
+            C) Læreren fokuserer kun på faglig innhold; orden og relasjoner må håndteres av andre.
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- 5. Mestring, motivasjon og forventninger -->
+      <div class="question" data-question="q5">
+        <div class="question-title">5. Mestring, motivasjon og forventninger</div>
+        <div class="question-hint">Hva har størst betydning for elevenes læring på dette området?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q5" value="a" />
+            A) At elevene tenker at resultater hovedsakelig handler om «flaks» og medfødt talent.
+          </label>
+          <label>
+            <input type="radio" name="q5" value="b" />
+            B) At elevene utvikler tro på at innsats, strategier og støtte kan forbedre læringen, og får erfaringer med mestring.
+          </label>
+          <label>
+            <input type="radio" name="q5" value="c" />
+            C) At elevene unngår faglige utfordringer, slik at de sjelden opplever å streve.
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- 6. Lærerkompetanse -->
+      <div class="question" data-question="q6">
+        <div class="question-title">6. Lærerkompetanse</div>
+        <div class="question-hint">Hva menes med at lærerkompetanse er avgjørende for elevenes læring?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q6" value="a" />
+            A) Det viktigste er hvor lenge læreren har jobbet; erfaring alene skaper læring.
+          </label>
+          <label>
+            <input type="radio" name="q6" value="b" />
+            B) Læreren må både kunne faget godt og ha et didaktisk repertoar som gjør at innholdet blir tilgjengelig for ulike elever.
+          </label>
+          <label>
+            <input type="radio" name="q6" value="c" />
+            C) Det viktigste er at læreren følger læreboka side for side, uansett elevgruppe.
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- 7. Dybdelæring og metakognisjon -->
+      <div class="question" data-question="q7">
+        <div class="question-title">7. Dybdelæring og metakognisjon</div>
+        <div class="question-hint">Hva kjennetegner undervisning som fremmer dybdelæring?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q7" value="a" />
+            A) Fokus på å huske mest mulig fakta uten sammenhenger.
+          </label>
+          <label>
+            <input type="radio" name="q7" value="b" />
+            B) Arbeid med forståelse, sammenhenger, læringsstrategier og elevenes refleksjon over hvordan de lærer.
+          </label>
+          <label>
+            <input type="radio" name="q7" value="c" />
+            C) At elevene kun får én type oppgave, slik at de blir svært gode på akkurat denne.
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- 8. Samarbeidslæring -->
+      <div class="question" data-question="q8">
+        <div class="question-title">8. Samarbeidslæring</div>
+        <div class="question-hint">Når har samarbeidslæring best effekt på elevenes læring?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q8" value="a" />
+            A) Når elevene bare får beskjed om å «jobbe sammen» uten videre struktur.
+          </label>
+          <label>
+            <input type="radio" name="q8" value="b" />
+            B) Når arbeidet er strukturert med klare roller, gjensidig avhengighet og individuelt ansvar for faglig læring.
+          </label>
+          <label>
+            <input type="radio" name="q8" value="c" />
+            C) Når én sterk elev gjør alt arbeidet, slik at gruppen sikrer høy måloppnåelse.
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- 9. Lekser -->
+      <div class="question" data-question="q9">
+        <div class="question-title">9. Lekser i ungdomsskolen</div>
+        <div class="question-hint">Hva sier nyere forskning om lekser og læring?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q9" value="a" />
+            A) Lekser har ingen dokumentert effekt på ungdomsskoletrinnet.
+          </label>
+          <label>
+            <input type="radio" name="q9" value="b" />
+            B) Lekser kan ha positiv effekt, særlig på ungdomstrinnet, når de er målrettede, overkommelige og koblet tydelig til undervisningen.
+          </label>
+          <label>
+            <input type="radio" name="q9" value="c" />
+            C) Jo mer lekser og jo lengre tid det tar, desto bedre blir læringen – uavhengig av innhold.
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <!-- 10. Strukturelle forhold -->
+      <div class="question" data-question="q10">
+        <div class="question-title">10. Strukturelle forhold (klassestørrelse, utstyr osv.)</div>
+        <div class="question-hint">Hvordan vurderes slike faktorer i forhold til de andre?</div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q10" value="a" />
+            A) De har alltid langt større effekt enn lærerkompetanse, relasjoner og vurderingspraksis.
+          </label>
+          <label>
+            <input type="radio" name="q10" value="b" />
+            B) De har ingen betydning for læring i det hele tatt.
+          </label>
+          <label>
+            <input type="radio" name="q10" value="c" />
+            C) De kan ha betydning, men gir sjelden stor effekt uten samtidig fokus på kvaliteten i undervisningen og lærer–elev-samspillet.
+          </label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div style="text-align:center;">
+        <button type="button" id="submit-btn">Rett quiz</button>
+        <button type="button" id="reset-btn">Nullstill</button>
+      </div>
+
+      <div id="result"></div>
+      <div id="details"></div>
+    </form>
+  </div>
+
+  <script>
+    (function() {
+      var answerKey = {
+        q1: "b",
+        q2: "c",
+        q3: "b",
+        q4: "b",
+        q5: "b",
+        q6: "b",
+        q7: "b",
+        q8: "b",
+        q9: "b",
+        q10: "c"
+      };
+
+      var explanations = {
+        q1: "Riktig: En sterk skolekultur handler om felles mål, samarbeid og tro på at lærerne kan påvirke elevenes læring.",
+        q2: "Riktig: Den mest læringsfremmende relasjonen kombinerer varme, respekt og tydelige faglige forventninger.",
+        q3: "Riktig: Framovermeldinger knyttet til tydelige mål og kriterier har størst dokumentert effekt.",
+        q4: "Riktig: God klasseledelse kombinerer struktur, tydelighet og respektfull støtte.",
+        q5: "Riktig: Mestringstro, motivasjon og erfaringer med at innsats nytter, har stor betydning for læring.",
+        q6: "Riktig: Elever lærer mest når læreren både kan faget og vet hvordan det kan gjøres tilgjengelig for ulike elever.",
+        q7: "Riktig: Dybdelæring og metakognisjon handler om forståelse, sammenhenger og bevisst bruk av læringsstrategier.",
+        q8: "Riktig: Samarbeidslæring virker best når den er strukturert, med roller, ansvar og faglig fokus.",
+        q9: "Riktig: Lekser på ungdomstrinnet kan gi læringsutbytte når de er målrettede og overkommelige, og blir fulgt opp.",
+        q10: "Riktig: Strukturelle forhold kan hjelpe, men har ofte mindre effekt enn kvaliteten på undervisningen og relasjonene."
+      };
+
+      var form = document.getElementById("quiz-form");
+      var submitBtn = document.getElementById("submit-btn");
+      var resetBtn = document.getElementById("reset-btn");
+      var resultDiv = document.getElementById("result");
+      var detailsDiv = document.getElementById("details");
+
+      function clearStyles() {
+        var labels = form.querySelectorAll(".options label");
+        for (var i = 0; i < labels.length; i++) {
+          labels[i].classList.remove("correct");
+          labels[i].classList.remove("incorrect");
+        }
+        var feedbacks = form.querySelectorAll(".feedback");
+        for (var j = 0; j < feedbacks.length; j++) {
+          feedbacks[j].textContent = "";
+        }
+        resultDiv.textContent = "";
+        detailsDiv.textContent = "";
+      }
+
+      submitBtn.addEventListener("click", function() {
+        clearStyles();
+
+        var total = Object.keys(answerKey).length;
+        var score = 0;
+        var unanswered = [];
+        var wrongList = [];
+
+        for (var q in answerKey) {
+          if (!answerKey.hasOwnProperty(q)) continue;
+
+          var questionDiv = form.querySelector('.question[data-question="' + q + '"]');
+          var feedback = questionDiv.querySelector(".feedback");
+          var radios = form.querySelectorAll('input[name="' + q + '"]');
+          var selected = null;
+
+          for (var i = 0; i < radios.length; i++) {
+            if (radios[i].checked) {
+              selected = radios[i];
+              break;
+            }
+          }
+
+          // Mark correct answer (green)
+          for (var k = 0; k < radios.length; k++) {
+            if (radios[k].value === answerKey[q]) {
+              var correctLabel = radios[k].closest("label");
+              if (correctLabel) {
+                correctLabel.classList.add("correct");
+              }
+            }
+          }
+
+          if (!selected) {
+            unanswered.push(q);
+            feedback.textContent = "Ingen markert – husk å velge et alternativ.";
+            continue;
+          }
+
+          if (selected.value === answerKey[q]) {
+            score++;
+            feedback.textContent = explanations[q];
+          } else {
+            var selectedLabel = selected.closest("label");
+            if (selectedLabel) {
+              selectedLabel.classList.add("incorrect");
+            }
+            feedback.textContent = explanations[q];
+            var questionTitle = questionDiv.querySelector(".question-title").textContent;
+            wrongList.push(questionTitle + " – du valgte feil svar.");
+          }
+        }
+
+        resultDiv.textContent = "Du fikk " + score + " av " + total + " riktige.";
+        if (wrongList.length > 0) {
+          detailsDiv.innerHTML = "Disse spørsmålene hadde feil svar:<br>" + wrongList.join("<br>");
+        } else {
+          detailsDiv.innerHTML = "Alle svarene dine var riktige – godt jobbet!";
+        }
+
+        if (unanswered.length > 0) {
+          detailsDiv.innerHTML += "<br><br>Du har ubesvarte spørsmål – se etter meldingen «Ingen markert» under spørsmålet.";
+        }
+      });
+
+      resetBtn.addEventListener("click", function() {
+        form.reset();
+        clearStyles();
+      });
+    })();
+  </script>
+</body>
+</html>
